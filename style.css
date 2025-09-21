@@ -1,0 +1,151 @@
+body {
+    background-color: #f4f1de;
+    font-family: 'Georgia', serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+}
+
+#start-screen {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background-color: #f4f1de;
+    z-index: 100;
+}
+
+#start-button {
+    background-color: #f7b733;
+    color: #fff;
+    border: none;
+    padding: 20px 40px;
+    font-size: 1.5em;
+    font-family: 'Georgia', serif;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+#start-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.hidden { display: none; }
+
+.card {
+    text-align: center;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.07);
+}
+
+.bouquet-container {
+    width: 400px; /* Un poco más grande */
+    height: 550px;
+}
+
+.signature {
+    font-size: 1.1em;
+    color: #bfa87a;
+    margin-top: -100px; /* Ajuste para que quede bien */
+}
+
+/* --- Estilos de las Flores --- */
+.stem, .leaf {
+    fill: none; stroke: #73a580; stroke-width: 4;
+    stroke-linecap: round; stroke-linejoin: round;
+}
+.petal {
+    fill: #ffd70030; stroke: #f7b733; stroke-width: 3;
+    stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* --- Estilos del Mensaje --- */
+.message-group text {
+    font-family: 'Brush Script MT', 'cursive';
+    font-size: 60px;
+    stroke: #8c7851;
+    stroke-width: 1;
+    fill: transparent;
+}
+.message-char {
+    stroke-dasharray: 200;
+    stroke-dashoffset: 200;
+    animation: write-text 1.5s ease-in-out forwards;
+}
+
+@keyframes write-text {
+    to {
+        stroke-dashoffset: 0;
+        fill: #8c7851;
+    }
+}
+
+/* --- Animaciones Generales --- */
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes paint { to { fill-opacity: 1; } }
+
+.stem, .leaf, .petal {
+    stroke-dasharray: 500;
+    stroke-dashoffset: 500;
+    fill-opacity: 0;
+    animation: draw 2s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+.petal {
+    animation: 
+        draw 2s cubic-bezier(0.65, 0, 0.35, 1) forwards,
+        paint 1s ease-out 1.8s forwards;
+}
+
+/* --- ORQUESTACIÓN DE ANIMACIONES --- */
+/* Fila Trasera (se dibuja primero) */
+.flowers-group .tulip:nth-child(1) .stem { animation-delay: 0s; }
+.flowers-group .tulip:nth-child(1) .petal { animation-delay: 0.1s; }
+.flowers-group .tulip:nth-child(2) .stem { animation-delay: 0.2s; }
+.flowers-group .tulip:nth-child(2) .petal { animation-delay: 0.3s; }
+.flowers-group .tulip:nth-child(3) .stem { animation-delay: 0.4s; }
+.flowers-group .tulip:nth-child(3) .petal { animation-delay: 0.5s; }
+
+/* Fila Media */
+.flowers-group .tulip:nth-child(4) .stem { animation-delay: 0.6s; }
+.flowers-group .tulip:nth-child(4) .petal { animation-delay: 0.7s; }
+.flowers-group .tulip:nth-child(5) .stem { animation-delay: 0.8s; }
+.flowers-group .tulip:nth-child(5) .petal { animation-delay: 0.9s; }
+.flowers-group .tulip:nth-child(6) .stem { animation-delay: 1.0s; }
+.flowers-group .tulip:nth-child(6) .leaf { animation-delay: 1.1s; }
+.flowers-group .tulip:nth-child(6) .petal { animation-delay: 1.2s; }
+.flowers-group .tulip:nth-child(7) .stem { animation-delay: 1.3s; }
+.flowers-group .tulip:nth-child(7) .leaf { animation-delay: 1.4s; }
+.flowers-group .tulip:nth-child(7) .petal { animation-delay: 1.5s; }
+
+/* Fila Frontal */
+.flowers-group .tulip:nth-child(8) .stem { animation-delay: 1.6s; }
+.flowers-group .tulip:nth-child(8) .leaf { animation-delay: 1.7s; }
+.flowers-group .tulip:nth-child(8) .petal { animation-delay: 1.8s; }
+.flowers-group .tulip:nth-child(9) .stem { animation-delay: 1.9s; }
+.flowers-group .tulip:nth-child(9) .leaf { animation-delay: 2.0s; }
+.flowers-group .tulip:nth-child(9) .petal { animation-delay: 2.1s; }
+.flowers-group .tulip:nth-child(10) .stem { animation-delay: 2.2s; }
+.flowers-group .tulip:nth-child(10) .leaf { animation-delay: 2.3s; }
+.flowers-group .tulip:nth-child(10) .petal { animation-delay: 2.4s; }
+
+/* Mensaje: cada letra aparece un poco después de la anterior */
+.message-group tspan:nth-child(1) { animation-delay: 3.0s; }
+.message-group tspan:nth-child(2) { animation-delay: 3.2s; }
+.message-group tspan:nth-child(3) { animation-delay: 3.4s; }
+.message-group tspan:nth-child(4) { animation-delay: 3.6s; }
+.message-group tspan:nth-child(5) { animation-delay: 3.8s; }
+.message-group tspan:nth-child(6) { animation-delay: 4.0s; }
+.message-group tspan:nth-child(7) { animation-delay: 4.2s; }
+.message-group tspan:nth-child(8) { animation-delay: 4.4s; }
+.message-group tspan:nth-child(9) { animation-delay: 4.6s; }
+.message-group tspan:nth-child(10) { animation-delay: 4.8s; }
+.message-group tspan:nth-child(11) { animation-delay: 5.0s; }
